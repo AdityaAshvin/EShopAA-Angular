@@ -1,0 +1,23 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Our Products</h2>
+
+  <div class="row" *ngIf="products$ | async as products">
+    <div class="col-md-4 mb-4" *ngFor="let p of products; trackBy: trackByProductId">
+      <div class="card h-100 shadow-sm">
+        <img [src]="p.imageUrl" class="card-img-top" [alt]="p.name" />
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ p.name }}</h5>
+          <p class="card-text text-muted">${{ p.price | number:'1.2-2' }}</p>
+
+          <a class="btn btn-outline-dark w-100" [routerLink]="['/details', p.id]">
+            Learn more
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="(products$ | async)?.length === 0" class="text-center text-muted">
+    <p>No products available.</p>
+  </div>
+</div>

@@ -1,0 +1,74 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Orders</h2>
+    <span class="badge bg-secondary" *ngIf="user">Signed in as: {{ user.name }} ({{ user.role }})</span>
+  </div>
+
+  <div *ngIf="loading" class="text-muted">Loading orders…</div>
+
+  <div *ngIf="!loading && orders.length === 0" class="text-center text-muted">
+    <p>No orders found.</p>
+    <a routerLink="/" class="btn btn-outline-dark">Go to Products</a>
+  </div>
+
+  <div *ngIf="!loading && orders.length > 0" class="table-responsive">
+    <table class="table align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Customer</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th class="text-end">Total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let o of orders">
+          <tr>
+            <td>{{ o.id }}</td>
+            <td>{{ o.customerName }}</td>
+            <td>
+              <span class="badge"
+                [class.bg-warning]="o.status === 'Pending'"
+                [class.bg-info]="o.status === 'Processing'"
+                [class.bg-success]="o.status === 'Completed'"
+                [class.bg-danger]="o.status === 'Cancelled'">
+                {{ o.status }}
+              </span>
+            </td>
+            <td>{{ o.createdAt | date:'medium' }}</td>
+            <td class="text-end">${{ orderTotal(o) | number:'1.2-2' }}</td>
+            <td class="text-end">
+              <button *ngIf="isAdmin() && o.status !== 'Completed'"
+                      class="btn btn-sm btn-dark"
+                      (click)="markCompleted(o)">
+                Mark Completed
+              </button>
+            </td>
+          </tr>
+          <tr class="table-light">
+            <td colspan="6">
+              <div class="row">
+                <div class="col-md-8">
+                  <strong>Items:</strong>
+                  <ul class="mb-0">
+                    <li *ngFor="let it of o.items">
+                      {{ it.productName }} — ${{ it.price | number:'1.2-2' }} × {{ it.qty }}
+                      = <strong>${{ (it.price * it.qty) | number:'1.2-2' }}</strong>
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-md-4 text-md-end mt-2 mt-md-0">
+                  <a [routerLink]="['/details', o.items[0]?.productId]" class="btn btn-outline-dark btn-sm">
+                        View Product
+                  </a>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+</div>

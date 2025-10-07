@@ -1,0 +1,60 @@
+<div class="container mt-4" *ngIf="items.length > 0; else empty">
+  <h2 class="mb-4 text-center">Shopping Cart</h2>
+
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Product</th>
+          <th class="text-center">Price</th>
+          <th class="text-center">Quantity</th>
+          <th class="text-center">Total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of items">
+          <td>
+            <img [src]="item.product.imageUrl" width="60" height="60"
+                 class="rounded me-2" [alt]="item.product.name" />
+            {{ item.product.name }}
+          </td>
+          <td class="text-center">${{ item.product.price | number:'1.2-2' }}</td>
+          <td class="text-center">
+            <div class="btn-group">
+              <button class="btn btn-outline-secondary btn-sm" (click)="decrement(item.product.id)">-</button>
+              <span class="px-2">{{ item.quantity }}</span>
+              <button class="btn btn-outline-secondary btn-sm" (click)="increment(item.product.id)">+</button>
+            </div>
+          </td>
+          <td class="text-center fw-semibold">
+            ${{ item.product.price * item.quantity | number:'1.2-2' }}
+          </td>
+          <td class="text-end">
+            <button class="btn btn-danger btn-sm" (click)="remove(item.product.id)">
+              <i class="bi bi-trash"></i> Remove
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mt-4">
+    <button class="btn btn-outline-danger" (click)="clearCart()">Clear Cart</button>
+    <h4>Total: <span class="fw-bold">${{ total | number:'1.2-2' }}</span></h4>
+  </div>
+
+  <div class="d-flex justify-content-end mt-4 gap-3">
+    <a routerLink="/" class="btn btn-outline-dark">Continue Shopping</a>
+    <a routerLink="/checkout" class="btn btn-dark"
+       [class.disabled]="items.length === 0">Proceed to Checkout</a>
+  </div>
+</div>
+
+<ng-template #empty>
+  <div class="container text-center mt-5">
+    <h4>Your cart is empty</h4>
+    <a routerLink="/" class="btn btn-outline-dark mt-3">Go to Products</a>
+  </div>
+</ng-template>
